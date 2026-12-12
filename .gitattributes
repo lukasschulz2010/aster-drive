@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.bytes binary
+*.glb binary
+*.png binary
+*.bin binary
+Aster-Drive.html -text linguist-generated=true
+unity/Aster/Assets/Resources/Metro.json linguist-generated=true
