@@ -1,0 +1,4 @@
+[Unity Package Manager (Upm)]
+Application terminated due to an uncaught exception:
+  Error: listen EPERM: operation not permitted /tmp/Unity-Upm-45960.sock
+[Package Manager] Could not connect to IPC stream "Upm-45960" after 30.0 seconds.

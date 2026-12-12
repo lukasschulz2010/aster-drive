@@ -1,0 +1,5 @@
+Drift -1 inspector false final lateral offset 0.05755615234375 m
+Drift -1 inspector true final lateral offset 0.05755615234375 m
+Drift 1 inspector false final lateral offset 0.05756378173828125 m
+Drift 1 inspector true final lateral offset 0.05756378173828125 m
+PASS direct commands, no intervention, two drift recoveries, observer neutrality and terminal failure

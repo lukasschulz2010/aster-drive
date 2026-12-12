@@ -1,0 +1,5 @@
+PASS solo UI, four model settings, actual hidden layers, incident stop
+PASS. City edition, waypoints, route persistence, camera gradients, neuron inspector, manual override, replay and model switching.
+Initial HUD 60 0.09 / 3.15 km
+PASS. Sampled cameras, four maps, channel selection, 48 dense nodes, comparison and N toggle.
+PASS. Packaged module boots and draws. Play, pause, camera, telemetry, takeover, brake, weather, route and restart respond.

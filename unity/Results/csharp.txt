@@ -1,0 +1,7 @@
+Verified 14 cross-runtime observations. Max absolute deltas (degrees or m/s^2), route 1.919E-06, camera 4.074E-06
+PASS runtime and Editor C# compilation with Unity and ML-Agents assemblies
+Detected 13 occupied crossing probes
+C# city graph: 32 destinations, 280 lanes, 42 traffic plans, six-stop route 1456.19 m
+Kinematic check only, start offset 0 m, furthest lateral 0.807 m, goal distance -0.33 m, speed 0.34 m/s
+Kinematic check only, start offset 1.15 m, furthest lateral 1.196 m, goal distance -0.33 m, speed 0.34 m/s
+Kinematic check only, start offset -1.15 m, furthest lateral 1.194 m, goal distance -0.33 m, speed 0.34 m/s
