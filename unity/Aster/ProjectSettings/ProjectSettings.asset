@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!129 &1
+PlayerSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 30
+  productGUID: f6f5a470322842e981107fad3a4e8049
+  companyName: Aster
+  productName: Aster Neural Drive
+  defaultScreenWidth: 1440
+  defaultScreenHeight: 900
+  runInBackground: 1
+  resizableWindow: 1
+  fullscreenMode: 3
+  activeInputHandler: 0
+  applicationIdentifier:
+    Standalone: local.aster.neuraldrive
