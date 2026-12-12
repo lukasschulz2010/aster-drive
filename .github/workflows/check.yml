@@ -1,0 +1,23 @@
+name: Simulator checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the packaged WebAssembly demo and neural controls
+        run: python3 tools/check-release.py
+      - name: Compile the headless C++20 simulator
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_DISABLE_FIND_PACKAGE_raylib=TRUE
+          cmake --build build --target fsdsim --parallel 2
+      - name: Verify the physics and neural gradients
+        run: |
+          build/fsdsim selftest
+          build/fsdsim physics-test
+          build/fsdsim gradcheck
