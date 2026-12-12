@@ -1,0 +1,8 @@
+Aster/Library/
+Aster/Temp/
+Aster/Logs/
+Aster/UserSettings/
+Aster/obj/
+Aster/Build*/
+Aster/*.sln
+Aster/*.csproj
