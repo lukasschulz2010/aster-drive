@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><title>Aster · Driving simulator</title>
+<style>
+*{box-sizing:border-box}
+:root{--accent:#ff824e;--sub:#b4b6b9;--ink:#f6f6f5;--line:#ffffff22}
+body{margin:0;background:#0e1012;color:var(--ink);font:14px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button,select{font:inherit;font-size:13px;font-weight:520;border:1px solid transparent;color:inherit;background:transparent;border-radius:8px;min-height:38px;padding:0 12px;cursor:pointer;transition:background .18s,color .18s,border-color .18s}
+button:hover,select:hover{background:#ffffff12}button:active{background:#ffffff23}button:disabled{opacity:.45;cursor:wait}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+select{appearance:none;padding-right:29px;max-width:100%}option{background:#1e2124;color:#fff}
+label{position:relative;display:flex;align-items:center}
+label:after{content:'';position:absolute;width:5px;height:5px;border:solid #aaa;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);right:12px;top:15px;pointer-events:none}
+button svg{display:block;width:18px;height:18px;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.7;fill:none}
+button.square{display:grid;place-items:center;width:39px;min-width:39px;padding:0}
+button[aria-pressed=true]{background:#fff1;color:var(--accent)}
+header,footer,.row,.metrics,.bottom,.brand{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:12px;min-height:66px}
+header{padding:8px 0 13px}footer{padding:14px 0 9px}
+.brand{font-size:21px;font-weight:650;letter-spacing:-.8px;gap:10px}.mark{width:29px;height:23px}
+.sub{font-weight:450;font-size:13px;color:var(--sub);letter-spacing:0;margin-left:5px;border-left:1px solid var(--line);padding:1px 0 1px 16px}
+.row{gap:5px}.line{height:20px;width:1px;background:var(--line);margin:0 7px}
+main{width:min(96vw,calc((100dvh - 154px)*1.77778),1720px);margin:auto}
+body{min-height:100dvh;display:grid;place-items:center}
+#stage{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:15px;background:#1b1e21;isolation:isolate;user-select:none;-webkit-user-select:none}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#stage:after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#080d1559,transparent 18%,transparent 60%,#070c13d9);box-shadow:inset 0 0 0 1px #ffffff17;border-radius:inherit}
+#stage>*:not(canvas){position:absolute;z-index:2}
+#status{left:3%;top:5%;font-weight:570;font-size:13px;display:flex;gap:10px;align-items:center;background:#0a1017be;backdrop-filter:blur(12px);border:1px solid #ffffff25;border-radius:8px;padding:8px 12px}
+#lamp{display:inline-block;width:7px;height:7px;border-radius:100%;background:#89e4aa}
+#clock{font:12px ui-monospace,monospace;color:#dfdfdf;border-left:1px solid #ffffff40;padding-left:10px}
+#debug{right:3%;top:5%;border:1px solid var(--line);background:#0d1219e8;border-radius:13px;padding:15px 17px;width:218px;backdrop-filter:blur(12px);max-height:62%;overflow:auto}
+#debug div{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#c2c6ca;line-height:2}#debug b{color:white;font-weight:550}
+#debug strong{display:block;font-size:14px;margin-bottom:7px}
+.bottom{left:3%;right:3%;bottom:7%;justify-content:space-between;pointer-events:none}
+.metrics{gap:clamp(16px,2.6vw,47px);align-items:end}
+#speed{font-size:clamp(48px,6.4vw,110px);line-height:.86;font-weight:570;letter-spacing:-.065em}
+.unit{color:#e1e4e7;font-size:13px;margin-left:9px;font-weight:520}
+.metric{font-size:clamp(18px,2.15vw,34px);line-height:1.1;font-weight:540;letter-spacing:-.04em}
+.metric small,.readout small{display:block;text-transform:uppercase;font-size:10px;letter-spacing:1.4px;font-weight:600;color:#d6dadd;margin-top:6px}
+.readout{text-align:right;font-size:17px;font-weight:550}
+.rail{position:absolute;left:3%;right:3%;bottom:3.4%;border-radius:10px;height:3px;background:#ffffff38;overflow:hidden}
+#progress{display:block;width:100%;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+#go{background:var(--ink);color:#16181a}#go:hover{background:#ddd}
+#manual{border:1px solid #ffffff38;min-width:106px}#manual[aria-pressed=true]{border-color:#ff824e66}
+#help{color:var(--sub);font-size:12px;padding:0 6px;text-align:center}
+#busy{inset:0;display:grid;place-items:center;background:#11161be6;font-size:16px;text-align:center;padding:20px}
+#busy[hidden],#pad[hidden],[hidden]{display:none!important}
+#pad{display:flex;justify-content:space-between;gap:8px;padding:6px 0 10px}
+#pad button{min-height:52px;min-width:56px;border:1px solid var(--line);touch-action:none;user-select:none;-webkit-user-select:none}
+#pad button.down{background:var(--accent);color:#121417}
+#pad .row{gap:9px}#issue{color:var(--accent)}
+@media(max-width:1050px),(max-height:615px){main{width:96vw}.sub,#help{display:none}}
+@media(max-width:680px){main{width:100%;padding:0 10px}header,footer{flex-wrap:wrap;gap:6px;min-height:50px}header .row{gap:0}header .line{display:none}header select{padding-left:5px;padding-right:20px}header label:after{right:6px}.brand{font-size:18px;gap:6px}.mark{width:23px}button,select{font-size:12px}#stage{border-radius:9px}.metric{font-size:17px}.readout{font-size:12px}.metric small,.readout small{font-size:8px;letter-spacing:.6px}#speed{font-size:37px}.unit{font-size:10px;margin-left:6px}.metrics{gap:15px}#debug{width:163px;padding:8px;max-height:64%}#debug div{font-size:11px}#debug strong,.limit,.line{display:none}#status{font-size:11px;padding:6px 8px}#clock{font-size:10px}footer .row{gap:1px}#manual{min-width:85px;padding:0 7px}}
+@media(max-width:470px){header{justify-content:center}.brand{width:100%;justify-content:center}.row.tools{width:100%;justify-content:space-between}.rpm{display:none}footer{justify-content:space-between}#full{display:none}footer .row{gap:0}#pad button{min-width:46px}.bottom{bottom:9%}}
+@media(max-height:540px) and (min-width:681px){main{width:min(96vw,calc((100dvh - 105px)*1.77778))}header,footer{min-height:45px;padding:2px 0}.brand .mark{width:23px}header .row{gap:0}.line{margin:0 2px}#pad button{min-height:39px}.metrics .limit{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/*NET_STYLE*/
+</style></head>
+<body><main id="app">
+<header><div class="brand"><svg class="mark" viewBox="0 0 36 27" fill="#ff824e" aria-hidden="true"><path d="M0 25 13 2h7L7 25zM11 25 24 2h7L18 25zM23 25l6-11 6 11z"/></svg>Aster<span class="sub">Driving simulator</span></div>
+<div class="row tools">
+<label><select id="route" aria-label="Course"><option>Mountain</option><option>Rural</option><option>Highway</option><option>Off-road</option><option>Suburban</option><option>Urban</option><option>City</option></select></label>
+<div class="line"></div>
+<label><select id="weather" aria-label="Weather"><option>Dry</option><option>Rain</option><option>Snow</option><option>Fog</option><option>Dusk</option><option>Night rain</option><option>Storm</option><option>Ice</option></select></label>
+<div class="line"></div>
+<label><select id="camera" aria-label="Camera"><option>Chase</option><option>Windscreen</option><option>Front</option><option>Crane</option></select></label>
+<button class="square" id="data" aria-label="Show telemetry" aria-pressed="false" title="Telemetry (T)"><svg viewBox="0 0 24 24"><path d="M2 12h5l4-9 3 18 4-9h4"/></svg></button>
+<button id="networkToggle" aria-controls="network" aria-expanded="false" title="Neural network (N)">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 7L5 19m0-14v14"/><g fill="#171a1e"><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="19" r="2.6"/><circle cx="19" cy="12" r="2.6"/></g></svg>Network <kbd>N</kbd></button>
+</div></header>
+<div id="desk"><div id="road">
+<section id="stage" aria-label="Driving view">
+<canvas id="screen" width="800" height="450" aria-label="Generated mountain course"></canvas>
+<div id="status"><i id="lamp"></i><span id="mode">Rules driver</span><span id="clock">00:00</span></div>
+<aside id="debug" hidden><strong>Telemetry</strong><div>Seed <b id="driveSeed">1054</b></div><div>Steering <b id="steer"></b></div><div>Throttle <b id="gas"></b></div><div>Brake <b id="stop"></b></div><div>Grade <b id="grade"></b></div><div>Grip <b id="grip"></b></div><div>Events <b id="events"></b></div><div>Resolution <b id="resolution"></b></div></aside>
+<div class="bottom">
+<div class="metrics"><div><span id="speed">0</span><span class="unit">km/h</span></div>
+<div class="metric"><span id="gear">1</span><small>Gear</small></div>
+<div class="metric rpm"><span id="rpm">0</span><small>RPM</small></div>
+<div class="metric limit"><span id="limit">0</span><small>Limit</small></div></div>
+<div class="readout"><span id="distance"></span><small id="segment">Route progress</small></div></div>
+<div class="rail"><i id="progress"></i></div>
+<div id="replay" hidden><b id="replayTitle"></b><canvas width="320" height="180" id="review" aria-label="Recent incident"></canvas><input id="scrub" type="range" min="0" max="26" aria-label="Replay frame"><button id="live">Back to drive</button></div>
+<div id="busy" role="status">Preparing the road…</div>
+</section>
+<footer><div class="row">
+<button id="go" class="square" title="Play or pause (Space)" aria-label="Pause"></button>
+<button id="reset" class="square" title="Restart from rest (R)" aria-label="Restart from rest"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button>
+<button id="sound" class="square" title="Engine sound (S)" aria-label="Engine sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="m16 9 6 6m0-6-6 6"/></svg></button>
+<label><select id="rate" aria-label="Simulation speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div>
+<div id="help">Drag to orbit · Scroll to zoom · C to switch views</div>
+<div class="row"><button id="manual" aria-pressed="false" title="Manual control (M)">Take over</button>
+<button id="full" class="square" title="Fullscreen" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div></footer>
+<div id="pad" hidden><div class="row"><button data-key="ArrowLeft" aria-label="Steer left">←</button><button data-key="ArrowRight" aria-label="Steer right">→</button></div><div class="row"><button data-key="ArrowDown">Brake</button><button id="gasButton" data-key="ArrowUp">Accelerate</button></div></div>
+<div id="issue" role="status"></div>
+<!--LAB-->
+</div>
+<!--NET_PANEL-->
+<!--PLANNER-->
+</div>
+</main><script>/*ENGINE*/</script><script>/*CONTROLS*/</script></body></html>

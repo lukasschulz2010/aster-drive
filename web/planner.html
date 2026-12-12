@@ -1,0 +1,12 @@
+<aside id="planner" aria-label="City navigation" hidden>
+  <div class="maphead"><h2>City route</h2><button id="hideMap" aria-label="Close city map">Close</button></div>
+  <div id="turns"><span id="direction"></span><b id="next"></b></div>
+  <svg id="cityMap" viewBox="-42 -40 684 680" role="group" aria-label="Select city junctions in order"></svg>
+  <div class="legend"><span>Route</span><span>Car</span><span>Traffic</span><span>Walkers</span></div>
+  <p id="instructions">Choose junctions on the map or select a district. Your first choice starts a new route.</p>
+  <div class="settings"><label><select aria-label="Choose waypoint" id="location"></select></label><button id="addStop">Add</button></div>
+  <div id="stopList"></div>
+  <div class="settings"><button id="undoStop">Undo</button><button id="clearStops">Clear</button><button id="defaultTrip">Loop</button><button id="applyRoute">Drive route</button></div>
+  <div class="settings seedline"><span>Traffic layout</span><label><select id="citySeed" aria-label="Traffic seed. Changing restarts this trip"></select></label></div>
+  <div id="navMessage" role="status"></div>
+</aside>

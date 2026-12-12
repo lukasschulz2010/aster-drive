@@ -1,0 +1,57 @@
+body{display:block}#app{padding-bottom:22px}#app.observing #road{align-self:start}#desk{align-items:start}
+#lab,#planner{font-size:13px;line-height:1.45;color:#b9bdc6}
+#lab{border-top:1px solid var(--line);padding-top:13px}
+.settings,.choose,.watch,.numbers,.legend,.maphead,#turns{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#lab button,#lab select,#planner button,#planner select,#network select{font-size:12px;min-height:34px;color:#ebedf3;border:1px solid #ffffff1f;background-color:#ffffff04}
+#lab button,#planner button{padding:0 10px}#lab select,#planner select{padding-left:9px}
+#lab label:after,#planner label:after,#network label:after{top:13px}
+#lab button:hover,#planner button:hover,#network select:hover{background-color:#ffffff10}
+#lab .choose{gap:0;padding:3px;background:#1b1e22;border-radius:10px}
+#lab .choose button{background:none;min-height:30px;border-color:transparent;color:#b4b8be}
+#lab .choose button[aria-pressed=true],#lab #mapToggle[aria-expanded=true]{background:#393e45;color:#fff}
+#lab #neural[aria-pressed=true],#planner #applyRoute,#lab #train{color:#221c19;background:#ff9769;font-weight:600}
+#lab #trigger{color:#ffae86}#lab #trigger:hover,#planner #applyRoute:hover,#lab #train:hover{filter:brightness(1.12)}
+.watch{margin:12px 0;justify-content:space-between;min-height:34px}
+.watch b{color:#ebedf0;font-weight:550;margin-right:12px}
+.watch b[data-help=true]{color:#ffae86}
+#lab #lastEvent{border:none;padding:0 4px;text-decoration:underline;text-underline-offset:3px}
+.numbers{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;font-size:11px}
+.numbers b{display:block;color:#f6f7fa;font-size:19px;line-height:1.6;font-weight:520}
+#research{border-top:1px solid var(--line);margin-top:15px;padding:12px 0}
+summary{color:#e5e7ee;font-size:13px;cursor:pointer}
+#research table{border-collapse:collapse;width:100%;margin:10px 0}
+#research td,#research th{text-align:right;border-bottom:1px solid var(--line);padding:5px 0;font-size:12px}
+#research th:first-child,#research td:first-child{text-align:left}
+#planner{border-radius:15px;background:#171a1e;padding:15px 16px;border:1px solid #ffffff19;min-width:0}
+.maphead,#turns{justify-content:space-between}.maphead h2{color:white;margin:0;font-size:17px;letter-spacing:-.4px}
+#planner #hideMap{color:#bbc0c8;border:none;background:transparent}
+#turns{margin:10px 0;color:#e7ebf3}#next{font-weight:550;color:#96e2f4}
+#cityMap{display:block;width:100%;max-height:420px;background:#101418;border-radius:11px;touch-action:manipulation}
+#cityMap text{font:23px system-ui;fill:#c4ccd4;text-anchor:middle;pointer-events:none}
+#cityMap .stop{cursor:pointer;outline:none}#cityMap .stop:hover .pin,#cityMap .stop:focus-visible .pin{stroke:#ff9163;stroke-width:7}
+#cityMap .stop text{font-weight:650;fill:#101418;font-size:25px}
+.legend{font-size:11px;justify-content:space-around;margin:9px 0}
+.legend span:before{content:'';display:inline-block;width:7px;height:7px;border-radius:6px;background:#89d9f0;margin-right:5px}
+.legend span:nth-child(2):before{background:#ff8952}.legend span:nth-child(3):before{background:#e5e7ee}.legend span:last-child:before{background:#9ad9a5}
+#instructions,#navMessage{font-size:12px;margin:9px 0}#navMessage{color:#ffaf8a;min-height:16px;margin-bottom:0}
+#planner label{flex:1;min-width:130px}#location{width:100%}#stopList{margin:10px 0;display:flex;flex-wrap:wrap;gap:5px}
+#planner #stopList button{min-height:27px;color:#c6e8ef;font-size:11px;padding:0 7px}
+#planner #stopList button.visited{text-decoration:line-through;opacity:.55}
+#planner #applyRoute{margin-left:auto}#lab button:disabled,#planner button:disabled{cursor:default}
+#replay{inset:0;display:grid;place-content:center;background:#101115f9;color:white;text-align:center;gap:5px}
+#stage #replay{z-index:5}#replay canvas{width:min(100%,560px);max-height:39vh;object-fit:contain}
+#replay button{min-height:28px}#replay input{width:100%}
+#network .netline{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+#network .netline input{width:75px}#network .netline select{padding-left:6px;font-size:11px}
+#network .netline label{flex:none}#unitValue{color:#aaddf2;font-variant-numeric:tabular-nums}
+#circuit circle{cursor:pointer;transition:fill .18s}#track{width:100%;height:72px;background:#101317;border-radius:8px;margin:8px 0 3px}
+@media(max-width:1100px){.numbers{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){#planner{grid-row:1}#app.planning #desk{display:flex;flex-direction:column}#app.planning #planner{width:100%}#cityMap{max-height:390px}}
+@media(max-width:580px){#lab .settings{gap:5px}#stage #replay{font-size:11px;padding:5px;gap:0}#replay canvas{max-height:26vw}#planner{padding:12px}#app{padding-inline:8px}#lab button,#planner button{padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){*,*:after,*:before{transition:none!important;animation:none!important}}
+#parkingHelp{margin-top:12px;color:#ffbc98;font-size:13px}
+#app:has(#parkingHelp:not([hidden])) #lab .choose,#app:has(#parkingHelp:not([hidden])) #scenario,#app:has(#parkingHelp:not([hidden])) #difficulty,#app:has(#parkingHelp:not([hidden])) #trigger,#app:has(#parkingHelp:not([hidden])) .numbers{display:none}
+.seedline{border-top:1px solid var(--line);padding-top:11px;margin-top:13px;justify-content:space-between}
+#planner .seedline label{flex:0;min-width:auto}
+.labminor{font-size:11px;color:#a5aab1;margin-top:6px}
+#app:has(#parkingHelp:not([hidden])) #lab label:has(#scenario),#app:has(#parkingHelp:not([hidden])) #lab label:has(#difficulty),#app:has(#parkingHelp:not([hidden])) .labminor{display:none}

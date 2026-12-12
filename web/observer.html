@@ -1,0 +1,52 @@
+<aside id="network" aria-label="Live neural network" hidden>
+  <section id="routeTrace" hidden>
+    <div class="split"><h2>Route net</h2><span class="minor">2,618 parameters</span></div>
+    <div id="routeDriver" class="caption"></div>
+    <div id="routeRange" class="minor"></div>
+    <div class="split"><h3>Steering</h3><span id="routeSteer"></span></div>
+    <div class="neurons" id="steerActs" aria-label="Steering activations, layers of 24 and 16 neurons"></div>
+    <div class="split"><h3>Acceleration</h3><span id="routeAccel"></span></div>
+    <div class="neurons" id="pedalActs" aria-label="Acceleration activations, layers of 48 and 32 neurons"></div>
+    <div class="minor">Two rows per output. Brighter cells show stronger activations within each layer.</div>
+  </section>
+  <div id="netIntro">
+    <div class="split"><div class="neural-title"><h2 id="modelName">Course4</h2><span class="minor">174,972 parameters</span></div><span class="stamp" id="sampleTime">Observing</span></div>
+    <p class="caption"><span id="whoDrives">The rules driver controls the car.</span></p>
+  </div>
+  <div id="netError" class="net-error" role="status" hidden></div>
+  <div class="netline"><label><select id="saliency" aria-label="Camera saliency"><option>Camera input</option><option>Steering gradient</option><option>Pedal gradient</option></select></label><span class="minor">Orange = sensitive pixels</span></div>
+  <div class="cameras">
+    <figure><figcaption>Wide <span class="minor">64 × 32</span></figcaption><canvas id="wide" width="64" height="32" aria-label="Wide camera input"></canvas></figure>
+    <figure><figcaption>Narrow <span class="minor">64 × 32</span></figcaption><canvas id="narrow" width="64" height="32" aria-label="Narrow camera input"></canvas></figure>
+  </div>
+  <div class="section features">
+    <div class="split"><h3>Feature maps</h3><span class="minor">Select a layer to inspect</span></div>
+    <div id="maps" class="maps"></div>
+    <div id="channel" class="channel" hidden>
+      <canvas id="singleMap" width="32" height="32" aria-label="Selected channel activation"></canvas>
+      <div>
+        <div class="split"><b id="channelTitle"></b><button id="mean" type="button" title="Close channel inspector">Close</button></div>
+        <input id="filter" aria-label="Filter number" type="range" min="1" max="24" value="1">
+        <div id="peak" class="minor"></div>
+      </div>
+    </div>
+    <div class="minor" style="margin-top:6px">Mean activation per layer. Brighter means stronger.</div>
+  </div>
+  <div class="section dense">
+    <div class="split"><h3>Dense layers</h3><span class="minor">30 → 16 → 2</span></div>
+    <svg id="circuit" viewBox="0 0 318 155" role="img" aria-label="Neuron activations and strongest incoming contributions for the steering and acceleration outputs"></svg>
+    <div class="netline"><label><select id="unit" aria-label="Inspect neuron"></select></label><span id="unitValue"></span><input id="rotateNet" aria-label="Rotate dense layers in 3D" type="range" min="-44" max="44" value="14"></div>
+    <div class="split key minor"><span>Positive</span><span>Negative</span><em style="font-style:normal">Strongest links</em></div>
+  </div>
+  <div class="section commands">
+    <table aria-label="Predicted and driver commands">
+      <thead><tr><th>Commands</th><th id="modelCol">Course4</th><th id="driverName">Rules driver</th></tr></thead>
+      <tbody><tr><td>Steering</td><td id="netSteer"></td><td id="actualSteer"></td></tr>
+      <tr><td>Accel. <span class="minor">m/s²</span></td><td id="netAccel"></td><td id="actualAccel"></td></tr></tbody>
+    </table>
+    <div class="split minor" style="margin-top:7px">Applied last tick <span id="applied"></span></div>
+    <svg id="track" viewBox="0 0 318 78" aria-label="Two second projected paths"><path d="M16 39H302" stroke="#373d44" stroke-dasharray="5 5"/><polyline id="expertPath" fill="none" stroke="#8ed6e9" stroke-width="5"/><polyline id="netPath" fill="none" stroke="#ff965f" stroke-width="2.5"/></svg>
+    <div class="minor">2 s projection · <span style="color:#ff965f">Camera CNN</span> / <span style="color:#8ed6e9">Reference</span> · fixed commands</div>
+    <div class="minor" id="sensitivity"></div>
+  </div>
+</aside>

@@ -1,0 +1,24 @@
+<section id="lab" aria-label="Driver and challenges">
+  <div class="settings">
+    <div class="choose" aria-label="Driver"><button id="expert" aria-pressed="true">Expert</button><button id="neural" aria-pressed="false">Neural</button></div>
+    <label id="policyLabel" hidden><select id="policyMode" aria-label="City policy and assistance" title="Changing models starts a new trial">
+      <option value="2">Route net · solo</option><option value="1">Route net · assisted</option>
+      <option value="3">Camera CNN · solo</option><option value="0">Camera CNN · assisted</option>
+    </select></label>
+    <button id="mapToggle" aria-expanded="false" aria-controls="planner">City map</button>
+    <label><select id="difficulty" aria-label="Driver mistakes"><option>Normal traffic</option><option>Extra mistakes</option><option>Frequent mistakes</option></select></label>
+    <label><select id="scenario" aria-label="Recovery drill"><option value="1">Drift left</option><option value="-1">Drift right</option><option value="2">Hard brake ahead</option><option value="3">Stopped car</option><option value="4">Highway cut-in</option><option value="7">Highway pass</option><option value="5">Reverse park</option><option value="6">Bad heading at rest</option></select></label>
+    <button id="trigger">Run drill</button>
+  </div>
+  <div class="labminor" id="policyNote" hidden></div>
+  <div id="parkingHelp" hidden>Reverse into the orange bay. The parking controller drives by default. Choose Take over to steer, hold ↑ to reverse and release to brake. Restart returns to the city.</div>
+  <div class="watch"><div><b id="pilotStatus">Expert driving</b><span id="explain"></span></div><div><button id="lastCrash" hidden>Last crash</button><button id="lastEvent" hidden>Replay</button></div></div>
+  <div class="numbers"><div title="Share of requested neural driving time under direct model control">Neural time<b id="share"></b></div><div>Takeovers<b id="assists"></b></div><div>Handbacks<b id="returns"></b></div><div>Crashes<b id="impacts"></b></div><div>Lane exits<b id="exits"></b></div><div>Tows<b id="tows"></b></div></div>
+  <div class="labminor" id="incidentBreakdown"></div>
+  <details id="research"><summary>Camera CNN training &amp; evaluation</summary>
+    <p>Train a private copy of the DAgger4 camera model on three city drives. Each round adds expert corrections. Compare both models on the same two separate traffic seeds. Quick runs test the opening seconds. Route runs follow your stops for up to six simulated minutes per drive.</p>
+    <div class="settings"><label><select id="duration" aria-label="Training duration"><option>Quick · 16 s</option><option>Route · 6 min max</option></select></label><button id="train">Train a copy</button><button id="cancelTrain" hidden>Cancel</button><span id="trainState" role="status">Original model stays active.</span></div>
+    <div id="scores"></div>
+    <div class="settings" id="exports" hidden><button id="saveNet">Save candidate</button><button id="saveLog">Save evaluation</button></div>
+  </details>
+</section>
